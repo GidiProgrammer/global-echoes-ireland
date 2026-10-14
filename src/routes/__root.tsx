@@ -11,7 +11,6 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 import outfit600 from "@fontsource/outfit/files/outfit-latin-600-normal.woff2?url";
 import workSans400 from "@fontsource/work-sans/files/work-sans-latin-400-normal.woff2?url";
-import { GA_MEASUREMENT_ID, googleTagHeadScript } from "../lib/analytics";
 import {
   noIndexHead,
   organizationJsonLd,
@@ -147,11 +146,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        />
-        <script dangerouslySetInnerHTML={{ __html: googleTagHeadScript() }} />
         <HeadContent />
       </head>
       <body>

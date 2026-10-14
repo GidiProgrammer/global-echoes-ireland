@@ -1,5 +1,6 @@
 import { track } from "@vercel/analytics";
-import { COOKIE_CONSENT_STORAGE_KEY, readCookieConsent } from "./cookie-consent";
+import { analyticsPathname, googlePageFields, isGaCollectionHostname } from "./analytics-path";
+import { readCookieConsent } from "./cookie-consent";
 
 type EventProps = Record<string, string | number | boolean | null>;
 
@@ -10,34 +11,61 @@ declare global {
   }
 }
 
-export const GA_MEASUREMENT_ID =
-  import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() || "G-9J718MWMGV";
+export const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() || "G-9J718MWMGV";
 
 export function isGoogleAnalyticsConfigured() {
   return /^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID);
 }
 
-/** Inline bootstrap for the document <head>. One tag only. */
-export function googleTagHeadScript() {
-  return `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
-(function () {
-  var granted = false;
-  try {
-    var stored = JSON.parse(localStorage.getItem(${JSON.stringify(COOKIE_CONSENT_STORAGE_KEY)}) || "null");
-    granted = !!(stored && stored.analytics === true);
-  } catch (e) {}
-  gtag("consent", "default", {
+let gaConfigured = false;
+let lastPagePath = "";
+
+function canCollectGoogleAnalytics() {
+  return (
+    typeof window !== "undefined" &&
+    isGoogleAnalyticsConfigured() &&
+    isGaCollectionHostname(window.location.hostname) &&
+    readCookieConsent()?.analytics === true
+  );
+}
+
+function consentState(granted: boolean) {
+  return {
     analytics_storage: granted ? "granted" : "denied",
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
-    wait_for_update: 500
-  });
-})();
-gtag("js", new Date());
-gtag("config", ${JSON.stringify(GA_MEASUREMENT_ID)});`;
+  };
+}
+
+function ensureGtagStub() {
+  window.dataLayer = window.dataLayer || [];
+  if (!window.gtag) {
+    window.gtag = function gtag() {
+      // gtag.js reads the Arguments object, not a rest array.
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    };
+  }
+}
+
+/** Load GA4 only after consent on the production hostname. No automatic page_view. */
+export function ensureGoogleAnalytics() {
+  if (!canCollectGoogleAnalytics()) return false;
+  ensureGtagStub();
+  if (!gaConfigured) {
+    window.gtag?.("consent", "default", consentState(true));
+    window.gtag?.("js", new Date());
+    window.gtag?.("config", GA_MEASUREMENT_ID, { send_page_view: false });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+    document.head.appendChild(script);
+    gaConfigured = true;
+  } else {
+    window.gtag?.("consent", "update", consentState(true));
+  }
+  return true;
 }
 
 function toGtagParams(props?: EventProps) {
@@ -51,13 +79,12 @@ function toGtagParams(props?: EventProps) {
 }
 
 function sendGoogleEvent(name: string, props?: EventProps) {
-  if (typeof window === "undefined" || !window.gtag) return;
-  if (!readCookieConsent()?.analytics) return;
+  if (!ensureGoogleAnalytics()) return;
   const eventName = name.replace(/[^a-zA-Z0-9_]/g, "_").slice(0, 40);
-  window.gtag("event", eventName, toGtagParams(props));
+  window.gtag?.("event", eventName, toGtagParams(props));
 }
 
-/** Cookie-less Vercel events always; Google only after consent. Never pass emails or names. */
+/** Cookie-less Vercel events always; Google only after consent on the canonical host. */
 export function trackEvent(name: string, props?: EventProps) {
   if (typeof window === "undefined") return;
   try {
@@ -72,39 +99,31 @@ export function trackEvent(name: string, props?: EventProps) {
   }
 }
 
-export function trackGooglePageview(path: string) {
-  if (typeof window === "undefined" || !window.gtag) return;
-  if (!readCookieConsent()?.analytics) return;
-  window.gtag("event", "page_view", {
-    page_path: path,
-    page_location: window.location.href,
+export function trackGooglePageview(pathname: string) {
+  if (!ensureGoogleAnalytics()) return;
+  const fields = googlePageFields({
+    origin: window.location.origin,
+    pathname,
+    search: window.location.search,
+  });
+  if (lastPagePath === fields.page_path) return;
+  lastPagePath = fields.page_path;
+  window.gtag?.("event", "page_view", {
+    page_path: fields.page_path,
+    page_location: fields.page_location,
     page_title: document.title,
   });
 }
 
-/** Tag lives in <head>. This only unlocks cookies after Accept. */
+/** Unlocks GA4 cookies after Accept. Page views are sent by the route listener. */
 export function grantGoogleAnalyticsConsent() {
-  if (typeof window === "undefined") return;
-  if (!readCookieConsent()?.analytics) return;
-  window.gtag?.("consent", "update", {
-    analytics_storage: "granted",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  });
-  window.gtag?.("event", "page_view", {
-    page_path: `${window.location.pathname}${window.location.search}${window.location.hash}`,
-    page_location: window.location.href,
-    page_title: document.title,
-  });
+  ensureGoogleAnalytics();
 }
 
 export function denyGoogleAnalytics() {
-  if (typeof window === "undefined") return;
-  window.gtag?.("consent", "update", {
-    analytics_storage: "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  });
+  if (typeof window === "undefined" || !window.gtag) return;
+  lastPagePath = "";
+  window.gtag("consent", "update", consentState(false));
 }
+
+export { analyticsPathname };

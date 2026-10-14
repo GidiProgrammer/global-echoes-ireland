@@ -1,26 +1,22 @@
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { useRouterState } from "@tanstack/react-router";
-import { useEffect } from "react";
-import {
-  grantGoogleAnalyticsConsent,
-  trackEvent,
-  trackGooglePageview,
-} from "@/lib/analytics";
+import { useEffect, useState } from "react";
+import { analyticsPathname, trackEvent, trackGooglePageview } from "@/lib/analytics";
+import { isGaCollectionHostname } from "@/lib/analytics-path";
 import { CONSENT_EVENT, readCookieConsent } from "@/lib/cookie-consent";
 
-function currentPath(pathname: string, searchStr: string, hash: string) {
-  return `${pathname}${searchStr}${hash}`;
+function pathnameOnlyUrl(url: string) {
+  try {
+    return new URL(url, "https://www.globalechoesireland.ie").pathname;
+  } catch {
+    return analyticsPathname(url);
+  }
 }
 
 export function WebAnalytics() {
-  const { pathname, searchStr, hash } = useRouterState({
-    select: (s) => ({
-      pathname: s.location.pathname,
-      searchStr: s.location.searchStr,
-      hash: s.location.hash,
-    }),
-  });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [collecting, setCollecting] = useState(false);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -41,7 +37,9 @@ export function WebAnalytics() {
 
   useEffect(() => {
     const syncGoogle = () => {
-      if (readCookieConsent()?.analytics) grantGoogleAnalyticsConsent();
+      setCollecting(
+        readCookieConsent()?.analytics === true && isGaCollectionHostname(window.location.hostname),
+      );
     };
     syncGoogle();
     window.addEventListener(CONSENT_EVENT, syncGoogle);
@@ -49,23 +47,20 @@ export function WebAnalytics() {
   }, []);
 
   useEffect(() => {
-    const path = currentPath(pathname, searchStr, hash);
-    if (path.includes("/api/")) return;
-    trackGooglePageview(path);
-  }, [pathname, searchStr, hash]);
-
-  const path = currentPath(pathname, searchStr, hash);
+    if (!collecting) return;
+    if (pathname.startsWith("/api/")) return;
+    trackGooglePageview(pathname);
+  }, [collecting, pathname]);
 
   return (
     <>
       <Analytics
-        path={path}
+        path={pathname}
         route={pathname}
         beforeSend={(event) => {
-          if (event.type === "pageview" && event.url.includes("/api/")) {
-            return null;
-          }
-          return event;
+          const path = pathnameOnlyUrl(event.url);
+          if (event.type === "pageview" && path.startsWith("/api/")) return null;
+          return { ...event, url: path };
         }}
       />
       <SpeedInsights route={pathname} />
