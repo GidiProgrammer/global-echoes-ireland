@@ -9,13 +9,13 @@ export function Nav() {
   const isHome = pathname === "/";
   const [pastHero, setPastHero] = useState(false);
   const [trackedPath, setTrackedPath] = useState(pathname);
+  const [hidden, setHidden] = useState(false);
   if (pathname !== trackedPath) {
     setTrackedPath(pathname);
     setPastHero(false);
     setHidden(false);
   }
   const solid = !isHome || pastHero;
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
