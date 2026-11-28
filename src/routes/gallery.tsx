@@ -3,8 +3,11 @@ import { PageShell, PageHero } from "@/components/site/PageShell";
 import { CTASection } from "@/components/site/CTA";
 import { pageHead } from "@/lib/site";
 import {
+  dulwichGroveGroup,
+  keyboardSession,
   photo1,
   schoolsEducation,
+  theGetros,
   video2Poster,
   video3Poster,
   video4Poster,
@@ -37,6 +40,27 @@ const photos = [
     caption: "Schools, universities and education.",
     span: "md:col-span-5",
     aspect: "aspect-[4/5] md:aspect-auto md:min-h-full",
+  },
+  {
+    image: dulwichGroveGroup,
+    alt: "Group in patterned shirts standing with clergy at Dulwich Grove United Reformed Church",
+    caption: "Dulwich Grove United Reformed Church.",
+    span: "md:col-span-7",
+    aspect: "aspect-[16/9] w-full object-cover",
+  },
+  {
+    image: theGetros,
+    alt: "The Getros ensemble with piano, strings, guitar and drums on a black stage",
+    caption: "The Getros.",
+    span: "md:col-span-5",
+    aspect: "aspect-[4/3] w-full object-cover",
+  },
+  {
+    image: keyboardSession,
+    alt: "Musician playing keyboard beside drum and percussion in a hall",
+    caption: "Keyboard and percussion.",
+    span: "md:col-span-5",
+    aspect: "aspect-[3/4] w-full object-cover object-center",
   },
 ] as const;
 
@@ -80,6 +104,36 @@ const films = [
       "Interactive stage performance drawing on Senegalese cultural heritage. Musicians invite audience participation in rhythm and call-and-response.",
   },
 ] as const;
+
+const youtubeFilms = [
+  {
+    id: "Afri475-4bI",
+    title: "EPH 349",
+    caption: "Film uploaded by Dr. John Nutekpor.",
+  },
+  {
+    id: "6y00kZolrL0",
+    title: "Session film",
+    caption: "Uploaded by Dr. John Nutekpor.",
+  },
+  {
+    id: "_aV8bbAopzA",
+    title: "Senegal Cultural Heritage Workshop",
+    caption: "Workshop film. Playback starts at the moment shared for the gallery.",
+    start: 131,
+  },
+  {
+    id: "ol5MeKZTNUU",
+    title: "Vocal and Instrumental Wellbeing Workshop",
+    caption: "Workshop film uploaded by Dr. John Nutekpor.",
+  },
+] as const;
+
+function youtubeSrc(id: string, start?: number) {
+  const params = new URLSearchParams({ rel: "0" });
+  if (start) params.set("start", String(start));
+  return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
+}
 
 function filmDomId(title: string, part: "title" | "transcript") {
   return `film-${title.replace(/\s+/g, "-").toLowerCase()}-${part}`;
@@ -187,6 +241,32 @@ function Gallery() {
               </li>
               );
             })}
+          </ul>
+
+          <ul className="mt-8 grid gap-8 sm:grid-cols-2">
+            {youtubeFilms.map((film) => (
+              <li key={film.id}>
+                <article className="overflow-hidden rounded-xl border border-forest/10 bg-cream">
+                  <div className="aspect-video bg-ink">
+                    <iframe
+                      className="h-full w-full"
+                      src={youtubeSrc(film.id, "start" in film ? film.start : undefined)}
+                      title={film.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  </div>
+                  <div className="px-5 py-4 md:px-6">
+                    <h3 className="font-display text-xl font-medium">{film.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {film.caption}
+                    </p>
+                  </div>
+                </article>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

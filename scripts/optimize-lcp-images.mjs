@@ -42,6 +42,9 @@ const jobs = [
   { src: "src/assets/video3-poster.jpg", slug: "video3-poster", widths: pickWidths(848, [640, 848]) },
   { src: "src/assets/video4-poster.jpg", slug: "video4-poster", widths: pickWidths(478, [478]) },
   { src: "src/assets/video5-poster.jpg", slug: "video5-poster", widths: pickWidths(476, [476]) },
+  { src: "src/assets/dulwich-grove-group.jpg", slug: "dulwich-grove-group", widths: pickWidths(1024, [640, 960, 1024]) },
+  { src: "src/assets/the-getros.jpg", slug: "the-getros", widths: pickWidths(1024, [640, 960, 1024]) },
+  { src: "src/assets/keyboard-session.jpg", slug: "keyboard-session", widths: pickWidths(768, [480, 768]) },
 ];
 
 await mkdir(outDir, { recursive: true });

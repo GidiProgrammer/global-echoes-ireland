@@ -237,6 +237,27 @@ export const video4Poster = picture("video4-poster", {
   fallback: 478,
 });
 
+export const dulwichGroveGroup = picture("dulwich-grove-group", {
+  width: 1024,
+  height: 576,
+  sizes: CARD,
+  fallback: 960,
+});
+
+export const theGetros = picture("the-getros", {
+  width: 1024,
+  height: 763,
+  sizes: CARD,
+  fallback: 960,
+});
+
+export const keyboardSession = picture("keyboard-session", {
+  width: 768,
+  height: 1024,
+  sizes: PORTRAIT,
+  fallback: 768,
+});
+
 export const video5Poster = picture("video5-poster", {
   width: 476,
   height: 850,
