@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import { Logo } from "./Logo";
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/contact";
+import { CRO_NUMBER, LEGAL_NAME } from "@/lib/site";
 import { requestCookieSettings } from "@/lib/cookie-consent";
 import { isGoogleAnalyticsConfigured, trackEvent } from "@/lib/analytics";
 import { submitNewsletter } from "@/lib/enquiry";
@@ -156,7 +157,10 @@ export function Footer() {
 
       <div className="border-t border-cream/15">
         <div className="container-x flex flex-col gap-3 py-5 text-[11px] tracking-[0.04em] text-cream/80 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Global Echoes Ireland</p>
+          <p>
+            © {new Date().getFullYear()} {LEGAL_NAME} | Registered in Ireland |
+            CRO No. {CRO_NUMBER}
+          </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link
               to="/privacy"

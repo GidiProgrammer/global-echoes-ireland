@@ -175,7 +175,7 @@ function Contact() {
           <div className="rounded-xl border border-forest/10 bg-white p-8">
             <h2 className="font-display text-2xl font-medium">Direct contact</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Natalie Rodgers, Programme Coordinator
+              Natalie Rodgers, Business Operations Lead
             </p>
             <ul className="mt-6 space-y-5 text-sm">
               <li className="flex items-start gap-3">

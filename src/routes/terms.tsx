@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { CONTACT_EMAIL } from "@/lib/contact";
-import { pageHead } from "@/lib/site";
+import { CRO_NUMBER, LEGAL_NAME, SITE_NAME, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/terms")({
   head: () =>
@@ -27,10 +27,10 @@ function Terms() {
             About this website
           </h2>
           <p className="mt-3">
-            This website is operated by Global Echoes Ireland to describe our
-            wellbeing music programmes, community initiatives and enquiry
-            process. Content is provided in good faith and may be updated
-            without notice.
+            This website is operated by {LEGAL_NAME} (CRO No. {CRO_NUMBER}),
+            trading as {SITE_NAME}, to describe our wellbeing music programmes,
+            community initiatives and enquiry process. Content is provided in
+            good faith and may be updated without notice.
           </p>
         </section>
 
@@ -57,7 +57,7 @@ function Terms() {
           </h2>
           <p className="mt-3">
             Text, photography, films, logos and programme materials on this site
-            belong to Global Echoes Ireland or are used with permission. Do not
+            belong to {LEGAL_NAME} or are used with permission. Do not
             copy or reuse them for commercial purposes without prior written
             consent.
           </p>

@@ -25,7 +25,7 @@ Global Echoes Ireland (GEI) establishes professional credibility for the parent 
 
 **Primary tagline:** Global harmony through sound and creative collaborations.
 
-Wellbeing music programmes for care homes, schools, universities and communities across Ireland and beyond — bringing culture, care, and connection together. Flagship: Building Global Connections Through Music, Culture, and Creative Collaboration (Rhythms for Wellbeing), delivered by a PhD-level arts practitioner (Dr. John Nutekpor, Founder & Artistic Director) with senior clinical coordination (Natalie Rodgers).
+Wellbeing music programmes for care homes, schools, universities and communities across Ireland and beyond — bringing culture, care, and connection together. Flagship: Building Global Connections Through Music, Culture, and Creative Collaboration (Rhythms for Wellbeing), delivered by a PhD-level arts practitioner (Dr. John Nutekpor, Co-founder and Artistic Director) with Natalie Rodgers, Business Operations Lead.
 
 ## Operating Context
 
@@ -47,7 +47,7 @@ Contact facts:
 
 - Email: info@globalechoesireland.ie
 - Phone: +353 86 893 1903
-- Contact person: Natalie Rodgers, Programme Coordinator
+- Contact person: Natalie Rodgers, Business Operations Lead
 
 ## Brand Commitments
 
@@ -63,7 +63,9 @@ Contact facts:
 
 - Founder/team bios for Natalie Rodgers, Dr. John Nutekpor, Emmanuel Njume Sone, Caoimhe Doherty, Faris Amin
 - Community initiative copy for CeltAfrik, GETROS, GR Brothers
-- Do not fabricate: named client testimonials, partner endorsement logos, clinical outcome claims beyond evidence-informed language
+- Client-confirmed sessions (names only, November 2026): Irish Olympic team; University of Limerick. No logo files or session photographs for either are in the repo yet.
+- Testimonials live in `src/lib/testimonials.ts`. The homepage hides that section while the list is empty. Do not invent quotes.
+- Do not fabricate: partner endorsement logos, clinical outcome claims beyond evidence-informed language
 
 ## Product Principles
 

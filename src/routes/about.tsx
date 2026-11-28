@@ -26,12 +26,20 @@ export const Route = createFileRoute("/about")({
 function About() {
   const featured = {
     name: "Dr. John Nutekpor",
-    role: "Founder & Artistic Director, PhD Arts Practice",
+    role: "Co-founder and Artistic Director",
     img: drJohn,
     imgClass: "aspect-[4/5] w-full rounded-xl object-cover object-[center_15%]",
     bio: "Dr. Nutekpor leads events and directs Global Echoes artistic initiatives, creating intercultural performances and fostering creative collaborations that connect communities across the globe.",
   };
   const people = [
+    {
+      name: "Natalie Rodgers",
+      role: "Business Operations Lead",
+      img: natalieRodgers,
+      imgClass:
+        "aspect-square w-full rounded-xl object-cover object-[center_38%] sm:aspect-[5/4]",
+      bio: "Natalie leads business operations for Global Echoes Ireland, drawing on years of senior nursing experience across Irish healthcare.",
+    },
     {
       name: "Emmanuel Njume Sone",
       role: "Co-founder, Strategy & Partnerships",
@@ -39,14 +47,6 @@ function About() {
       imgClass:
         "aspect-square w-full rounded-xl object-cover object-[center_18%] sm:aspect-[5/4]",
       bio: "Emmanuel leads partnerships with care providers, cultural organisations and academic institutions across Ireland and beyond.",
-    },
-    {
-      name: "Natalie Rodgers",
-      role: "Programme Coordinator, Senior Clinical Nurse",
-      img: natalieRodgers,
-      imgClass:
-        "aspect-square w-full rounded-xl object-cover object-[center_38%] sm:aspect-[5/4]",
-      bio: "Natalie coordinates the clinical alignment of every programme, drawing on years of senior nursing experience across Irish healthcare.",
     },
     {
       name: "Faris Amin",

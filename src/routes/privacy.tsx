@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { CONTACT_EMAIL } from "@/lib/contact";
-import { pageHead } from "@/lib/site";
+import { CRO_NUMBER, LEGAL_NAME, SITE_NAME, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/privacy")({
   head: () =>
@@ -36,20 +36,21 @@ function Privacy() {
       <section className="container-x max-w-3xl space-y-8 pt-10 pb-20 text-base leading-relaxed text-foreground/85 md:pt-12">
         <PageHero
           title="Privacy"
-          intro="Last updated August 2026."
+          intro="Last updated November 2026."
         />
         <PrivacySection title="Who we are">
           <p>
-            Global Echoes Ireland (GEI) provides wellbeing music programmes for
-            care homes, schools, universities and communities across Ireland and
-            beyond. For privacy questions or requests, contact us at{" "}
+            {LEGAL_NAME} (CRO No. {CRO_NUMBER}), trading as {SITE_NAME}, provides
+            wellbeing music programmes for care homes, schools, universities and
+            communities across Ireland and beyond. For privacy questions or
+            requests, contact us at{" "}
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=Privacy%20request`}
               className="link-quiet font-medium text-forest"
             >
               {CONTACT_EMAIL}
             </a>
-            . Natalie Rodgers is our Programme Coordinator for day-to-day
+            . Natalie Rodgers, Business Operations Lead, handles day-to-day
             enquiries.
           </p>
         </PrivacySection>

@@ -5,6 +5,11 @@ export const SITE_ORIGIN = "https://www.globalechoesireland.ie";
 
 export const SITE_NAME = "Global Echoes Ireland";
 
+/** Registered company name (Companies Registration Office). */
+export const LEGAL_NAME = "Global Echoes Arts and Culture Ireland Limited";
+
+export const CRO_NUMBER = "830095";
+
 export const SITE_DESCRIPTION =
   "Wellbeing music programmes for care homes, schools, universities and communities across Ireland and beyond.";
 
@@ -20,6 +25,12 @@ export function organizationJsonLd(): Record<string, unknown> {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
+    legalName: LEGAL_NAME,
+    identifier: {
+      "@type": "PropertyValue",
+      name: "CRO",
+      value: CRO_NUMBER,
+    },
     url: SITE_ORIGIN,
     description: SITE_DESCRIPTION,
     email: CONTACT_EMAIL,
