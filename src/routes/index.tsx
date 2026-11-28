@@ -15,12 +15,10 @@ import { pageHead, SITE_DESCRIPTION } from "@/lib/site";
 import { homeHero } from "@/lib/hero";
 import {
   careHomes,
-  caoimheDoherty,
   communityCareCulture,
   communityWellbeing,
   cultureWellbeingDrumming,
   drJohn,
-  farisAmin,
   festivalsEvents,
   heroCareDrumming,
   heroPreload,
@@ -422,20 +420,6 @@ function TeamPreview() {
       img: natalieRodgers,
       imgClass:
         "aspect-square w-full object-cover object-[center_38%] sm:aspect-[5/4]",
-    },
-    {
-      name: "Faris Amin",
-      role: "Community outreach and Wellbeing facilitator",
-      img: farisAmin,
-      imgClass:
-        "aspect-square w-full object-cover object-[center_28%] sm:aspect-[5/4]",
-    },
-    {
-      name: "Caoimhe Doherty",
-      role: "International Programmes and Events Coordinator",
-      img: caoimheDoherty,
-      imgClass:
-        "aspect-square w-full object-cover object-[center_20%] sm:aspect-[5/4]",
     },
   ];
 
