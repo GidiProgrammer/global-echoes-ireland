@@ -385,21 +385,20 @@ function SettingBlobs() {
   );
 }
 
-/* Featured founder + supporting team */
+/* Two leads, equal columns */
 function TeamPreview() {
-  const featured = {
-    name: "Dr. John Nutekpor",
-    role: "Co-founder and Artistic Director",
-    img: drJohn,
-    imgClass: "aspect-[4/5] w-full object-cover object-[center_15%]",
-  };
-  const others = [
+  const leads = [
+    {
+      name: "Dr. John Nutekpor",
+      role: "Co-founder and Artistic Director",
+      img: drJohn,
+      imgClass: "aspect-[4/5] w-full object-cover object-[center_15%]",
+    },
     {
       name: "Natalie Rodgers",
       role: "Business Operations Lead",
       img: natalieRodgers,
-      imgClass:
-        "aspect-square w-full object-cover object-[center_38%] sm:aspect-[5/4]",
+      imgClass: "aspect-[4/5] w-full object-cover object-[center_38%]",
     },
   ];
 
@@ -415,39 +414,25 @@ function TeamPreview() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
-          <Reveal className="md:col-span-6 lg:col-span-5">
-            <article>
-              <Picture
-                {...featured.img}
-                alt={featured.name}
-                className={`${featured.imgClass} rounded-xl`}
-              />
-              <h3 className="mt-5 font-display text-2xl font-medium md:text-3xl">
-                {featured.name}
-              </h3>
-              <p className="mt-1 text-sm text-forest">{featured.role}</p>
-            </article>
-          </Reveal>
-
-          <div className="grid gap-8 sm:grid-cols-2 md:col-span-6 lg:col-span-7">
-            {others.map((f, i) => (
-              <Reveal key={f.name} delayMs={80 + i * 50}>
-                <article>
-                  <Picture
-                    {...f.img}
-                    alt={f.name}
-                    className={`${f.imgClass} rounded-xl`}
-                  />
-                  <h3 className="mt-4 font-display text-xl font-medium md:text-2xl">
-                    {f.name}
-                  </h3>
-                  <p className="mt-1 text-sm text-forest">{f.role}</p>
-                </article>
+        <ul className="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-8 lg:gap-12">
+          {leads.map((person, i) => (
+            <li key={person.name}>
+              <Reveal delayMs={i * 80}>
+              <article>
+                <Picture
+                  {...person.img}
+                  alt={person.name}
+                  className={`${person.imgClass} rounded-xl`}
+                />
+                <h3 className="mt-5 font-display text-2xl font-medium md:text-3xl">
+                  {person.name}
+                </h3>
+                <p className="mt-1 text-sm text-forest">{person.role}</p>
+              </article>
               </Reveal>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
 
         <Reveal delayMs={120}>
           <Link to="/about" className="btn-outline mt-12">
