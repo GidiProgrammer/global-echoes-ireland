@@ -1,12 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Check,
-  Leaf,
-  Lightning,
-  MusicNote,
-  UsersThree,
-} from "@phosphor-icons/react";
+import { ArrowRight, Check, Leaf } from "@phosphor-icons/react";
 import { PageShell } from "@/components/site/PageShell";
 import { Hero } from "@/components/site/Hero";
 import { CTASection } from "@/components/site/CTA";
@@ -148,32 +141,24 @@ function Benefits() {
     {
       title: "Wellbeing",
       body: "Shared rhythm sessions designed to support mood and a calmer room.",
-      icon: Leaf,
-      tone: "bg-forest-soft text-forest",
       image: cultureWellbeingDrumming,
       alt: "Group of older adults playing djembes together beneath a Global Echoes Ireland banner",
     },
     {
       title: "Connection",
       body: "A way for residents, staff and families to take part in the same activity.",
-      icon: UsersThree,
-      tone: "bg-gold-soft text-gold-ink",
       image: communityWellbeing,
       alt: "Facilitated drumming circle with older participants",
     },
     {
       title: "Engagement",
       body: "Pacing that can flex for different energy levels and attention spans.",
-      icon: Lightning,
-      tone: "bg-forest-soft text-forest",
       image: heroCareDrumming,
       alt: "Older woman smiling while holding a drum with a facilitator",
     },
     {
       title: "Movement",
       body: "Drumming and percussion that can be done seated or standing.",
-      icon: MusicNote,
-      tone: "bg-gold-soft text-gold-ink",
       image: communityCareCulture,
       alt: "Facilitator and a mixed group playing djembes together indoors",
     },
@@ -229,12 +214,7 @@ function Benefits() {
               key={item.title}
               className="flex flex-col border-b border-forest/12 py-6 sm:border-r sm:px-6 sm:nth-[2n]:border-r-0 lg:border-b-0 lg:px-7 lg:nth-[2n]:border-r lg:last:border-r-0"
             >
-              <span
-                className={`grid h-12 w-12 place-items-center rounded-full ${item.tone}`}
-              >
-                <item.icon className="h-6 w-6" weight="regular" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-display text-xl font-medium text-ink">
+              <h3 className="font-display text-xl font-medium text-ink">
                 {item.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
