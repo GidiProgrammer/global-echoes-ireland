@@ -109,23 +109,25 @@ const youtubeFilms = [
   {
     id: "Afri475-4bI",
     title: "EPH 349",
-    caption: "Film uploaded by Dr. John Nutekpor.",
+    caption:
+      "Global Echoes ministering at the Thanksgiving Service of the Europe EP Church Women’s Ministry. Music rearranged by Dr. John Nutekpor",
   },
   {
-    id: "6y00kZolrL0",
-    title: "Session film",
-    caption: "Uploaded by Dr. John Nutekpor.",
+    id: "6y00kZoIrL0",
+    title: "Professor Hilary Moss Book Launch Workshop",
+    caption: "The Role of Music in Health and Wellbeign Journeys",
   },
   {
     id: "_aV8bbAopzA",
     title: "Senegal Cultural Heritage Workshop",
-    caption: "Workshop film. Playback starts at the moment shared for the gallery.",
+    caption: "Workshop Session with Ireland Youth Olympic team 2026",
     start: 131,
   },
   {
     id: "ol5MeKZTNUU",
     title: "Vocal and Instrumental Wellbeing Workshop",
-    caption: "Workshop film uploaded by Dr. John Nutekpor.",
+    caption:
+      "Workshop session with teachers of St. Catherine's National School, Rush.",
   },
 ] as const;
 
