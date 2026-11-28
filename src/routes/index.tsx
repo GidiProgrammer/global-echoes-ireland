@@ -20,7 +20,6 @@ import {
   communityWellbeing,
   cultureWellbeingDrumming,
   drJohn,
-  emmanuelSone,
   farisAmin,
   festivalsEvents,
   heroCareDrumming,
@@ -28,8 +27,12 @@ import {
   natalieRodgers,
   photo1,
   schoolsEducation,
+  video2Poster,
+  video3Poster,
+  video5Poster,
 } from "@/lib/responsive-images";
 import { Picture } from "@/components/site/Picture";
+import { testimonials } from "@/lib/testimonials";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -48,12 +51,14 @@ function Home() {
       <div className="relative">
         <Hero {...homeHero} />
         <div className="relative z-10">
+          <WorkedWith />
           <AboutPreview />
           <Benefits />
           <ServicesOverview />
           <TeamPreview />
           <ProgrammeOptions />
           <GalleryPreview />
+          <Testimonials />
           <Positioning />
           <CTASection
             headline="See community programmes and public sessions"
@@ -68,17 +73,54 @@ function Home() {
   );
 }
 
+function WorkedWith() {
+  return (
+    <section
+      id="after-hero"
+      aria-labelledby="worked-with-heading"
+      className="border-b border-gold/40 bg-ink text-cream"
+    >
+      <div className="container-x py-16 md:py-24">
+        <h2
+          id="worked-with-heading"
+          className="max-w-[16ch] font-display text-[clamp(2.4rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.03em] text-cream"
+        >
+          Proud to have worked with{" "}
+          <span className="text-gold-bright">Team Ireland</span>
+        </h2>
+        <p className="mt-6 max-w-[42ch] text-base leading-relaxed text-cream/80 md:text-lg">
+          A session with the Irish Olympic team, alongside work in care, schools
+          and community settings across Ireland.
+        </p>
+        <div className="mt-12 border-t border-cream/20 pt-8">
+          <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-cream md:text-4xl">
+            Who we&apos;ve worked with
+          </h3>
+          <ul className="mt-6 flex flex-col gap-6 sm:flex-row sm:gap-16">
+            <li className="font-display text-xl font-medium tracking-[-0.02em] text-gold-bright md:text-2xl">
+              Team Ireland
+            </li>
+            <li className="font-display text-xl font-medium tracking-[-0.02em] text-cream md:text-2xl">
+              University of Limerick
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* Split: media left, copy right */
 function AboutPreview() {
   return (
-    <section id="after-hero" className="border-b border-forest/10 bg-cream">
+    <section className="border-b border-forest/10 bg-cream">
       <div className="container-x grid items-center gap-12 py-16 md:grid-cols-12 md:py-24">
         <Reveal className="md:col-span-6">
           <div className="overflow-hidden rounded-xl bg-forest/5">
             <Picture
-              {...communityCareCulture}
-              alt="Diverse group playing djembe drums together at a Global Echoes Ireland community session"
-              className="aspect-[3/2] w-full object-cover"
+              {...photo1}
+              alt="Children seated in a semi-circle with djembe drums during a Global Echoes Ireland workshop"
+              className="aspect-[3/2] w-full object-cover object-center"
             />
           </div>
         </Reveal>
@@ -134,8 +176,8 @@ function Benefits() {
       body: "Drumming and percussion that can be done seated or standing.",
       icon: MusicNote,
       tone: "bg-gold-soft text-gold-ink",
-      image: festivalsEvents,
-      alt: "Outdoor festival performance with djembe and audience",
+      image: communityCareCulture,
+      alt: "Facilitator and a mixed group playing djembes together indoors",
     },
   ];
 
@@ -238,8 +280,8 @@ function ServicesOverview() {
       title: "Community & Wellbeing",
       body: "Bringing people together through music, movement and shared experience.",
       hash: "community",
-      img: communityWellbeing,
-      alt: "Facilitated drumming circle with older participants",
+      img: video2Poster,
+      alt: "CeltAfrik performing guitars, flute and djembe indoors at Africa Day",
     },
     {
       n: "03",
@@ -369,21 +411,14 @@ function SettingBlobs() {
 function TeamPreview() {
   const featured = {
     name: "Dr. John Nutekpor",
-    role: "Founder & Artistic Director, PhD Arts Practice",
+    role: "Co-founder and Artistic Director",
     img: drJohn,
     imgClass: "aspect-[4/5] w-full object-cover object-[center_15%]",
   };
   const others = [
     {
-      name: "Emmanuel Njume Sone",
-      role: "Co-founder, Strategy & Partnerships",
-      img: emmanuelSone,
-      imgClass:
-        "aspect-square w-full object-cover object-[center_18%] sm:aspect-[5/4]",
-    },
-    {
       name: "Natalie Rodgers",
-      role: "Programme Coordinator, Senior Clinical Nurse",
+      role: "Business Operations Lead",
       img: natalieRodgers,
       imgClass:
         "aspect-square w-full object-cover object-[center_38%] sm:aspect-[5/4]",
@@ -412,8 +447,7 @@ function TeamPreview() {
             The people behind the work
           </h2>
           <p className="mt-4 text-base text-muted-foreground">
-            Clinical coordination, cultural mastery and partnership leadership in
-            one team.
+            Dr. John Nutekpor is Co-founder and Artistic Director. Natalie Rodgers is Business Operations Lead.
           </p>
         </Reveal>
 
@@ -453,7 +487,7 @@ function TeamPreview() {
 
         <Reveal delayMs={120}>
           <Link to="/about" className="btn-outline mt-12">
-            Meet the team
+            The organisation
           </Link>
         </Reveal>
       </div>
@@ -473,8 +507,8 @@ function ProgrammeOptions() {
       "Progressive skills building",
       "Group connection and support",
     ],
-    image: heroCareDrumming,
-    alt: "Facilitator and an older participant smiling during a drumming session",
+    image: video3Poster,
+    alt: "Facilitator leading pupils and a row of djembes in a school hall",
   };
   const others = [
     {
@@ -487,8 +521,8 @@ function ProgrammeOptions() {
         "Foundational skills",
         "A supportive group environment",
       ],
-      image: communityWellbeing,
-      alt: "Facilitated drumming circle with older participants",
+      image: festivalsEvents,
+      alt: "Outdoor festival performance with djembe and audience",
     },
     {
       weeks: "12-Week",
@@ -500,8 +534,8 @@ function ProgrammeOptions() {
         "Personal and group development",
         "Progress tracking and outcomes",
       ],
-      image: cultureWellbeingDrumming,
-      alt: "Group of older adults playing djembes together",
+      image: video5Poster,
+      alt: "Interactive stage performance with audience participation",
     },
   ];
 
@@ -662,31 +696,41 @@ function ProgrammeOptions() {
 
 /* Full-bleed media band (not another split) */
 function GalleryPreview() {
+  const frames = [
+    {
+      image: photo1,
+      alt: "Children seated in a semi-circle with djembe drums during a Global Echoes Ireland workshop",
+      caption: "School percussion workshop",
+    },
+    {
+      image: video3Poster,
+      alt: "Pupils standing behind djembes while a facilitator leads a school session",
+      caption: "St. Brendan's National School, Loughshinny",
+    },
+    {
+      image: video2Poster,
+      alt: "CeltAfrik quartet seated with guitars, flute and djembe",
+      caption: "Africa Day 2026",
+    },
+  ] as const;
+
   return (
-    <section className="relative isolate overflow-hidden bg-ink">
-      <Picture
-        {...photo1}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover opacity-55"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/35"
-        aria-hidden="true"
-      />
-      <div className="container-x relative py-20 md:py-28 lg:py-32">
-        <div className="max-w-lg">
-          <h2 className="font-display text-4xl font-medium tracking-[-0.02em] text-cream md:text-5xl">
-            Work done
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-cream/80">
-            Photography and session films from schools, communities and cultural
-            programmes across Ireland.
-          </p>
+    <section className="border-b border-forest/10 bg-ink">
+      <div className="container-x py-16 md:py-24">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-lg">
+            <h2 className="font-display text-4xl font-medium tracking-[-0.02em] text-cream md:text-5xl">
+              Work done
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-cream/80">
+              School workshops and public performances from programmes across
+              Ireland.
+            </p>
+          </div>
           <Link
             to="/gallery"
             hash="work-done"
-            className="btn-gold mt-8"
+            className="btn-gold shrink-0"
             data-analytics="cta"
             data-analytics-place="home"
             data-analytics-label="Open gallery"
@@ -694,11 +738,59 @@ function GalleryPreview() {
             Open gallery
           </Link>
         </div>
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {frames.map((frame) => (
+            <li key={frame.caption}>
+              <figure>
+                <Picture
+                  {...frame.image}
+                  alt={frame.alt}
+                  sizes="(min-width: 768px) 30vw, 100vw"
+                  className="aspect-[16/10] w-full rounded-xl object-cover"
+                />
+                <figcaption className="mt-3 text-sm text-cream/75">
+                  {frame.caption}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
-      {/* Accessible primary image for screen readers / SEO context */}
-      <span className="sr-only">
-        Children with djembe drums in a Global Echoes Ireland school workshop
-      </span>
+    </section>
+  );
+}
+
+function Testimonials() {
+  if (testimonials.length === 0) return null;
+
+  return (
+    <section
+      aria-labelledby="testimonials-heading"
+      className="border-b border-forest/10 bg-cream"
+    >
+      <div className="container-x py-16 md:py-24">
+        <h2
+          id="testimonials-heading"
+          className="font-display text-4xl font-medium tracking-[-0.02em] text-ink md:text-5xl"
+        >
+          What people say
+        </h2>
+        <ul className="mt-10 grid gap-8 md:grid-cols-2">
+          {testimonials.map((item) => (
+            <li key={item.name} className="border-t border-forest/15 pt-6">
+              <blockquote>
+                <p className="font-display text-2xl leading-snug text-ink">
+                  “{item.quote}”
+                </p>
+                <footer className="mt-4 text-sm text-forest">
+                  {item.name}
+                  <span className="text-muted-foreground">, {item.role}</span>
+                </footer>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
