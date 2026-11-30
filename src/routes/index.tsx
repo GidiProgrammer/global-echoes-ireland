@@ -8,10 +8,12 @@ import { pageHead, SITE_DESCRIPTION } from "@/lib/site";
 import { homeHero } from "@/lib/hero";
 import {
   careHomes,
+  caoimheDoherty,
   communityCareCulture,
   communityWellbeing,
   cultureWellbeingDrumming,
   drJohn,
+  farisAmin,
   festivalsEvents,
   heroCareDrumming,
   heroPreload,
@@ -430,6 +432,37 @@ function TeamPreview() {
                 <p className="mt-1 text-sm text-forest">{person.role}</p>
               </article>
               </Reveal>
+            </li>
+          ))}
+        </ul>
+
+        <ul className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-8 lg:mt-12 lg:gap-12">
+          {[
+            {
+              name: "Faris Amin",
+              role: "Community outreach and Wellbeing facilitator",
+              img: farisAmin,
+              imgClass: "aspect-[4/5] w-full object-cover object-[center_28%]",
+            },
+            {
+              name: "Caoimhe Doherty",
+              role: "International Programmes and Events Coordinator",
+              img: caoimheDoherty,
+              imgClass: "aspect-[4/5] w-full object-cover object-[center_20%]",
+            },
+          ].map((person) => (
+            <li key={person.name}>
+              <article>
+                <Picture
+                  {...person.img}
+                  alt={person.name}
+                  className={`${person.imgClass} rounded-xl`}
+                />
+                <h3 className="mt-5 font-display text-2xl font-medium md:text-3xl">
+                  {person.name}
+                </h3>
+                <p className="mt-1 text-sm text-forest">{person.role}</p>
+              </article>
             </li>
           ))}
         </ul>

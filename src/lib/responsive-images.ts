@@ -160,6 +160,20 @@ export const emmanuelSone = picture("founder-emmanuel", {
   fallback: 480,
 });
 
+export const caoimheDoherty = picture("caoimhe-doherty", {
+  width: 682,
+  height: 1024,
+  sizes: PORTRAIT,
+  fallback: 480,
+});
+
+export const farisAmin = picture("faris-amin", {
+  width: 1600,
+  height: 1550,
+  sizes: PORTRAIT,
+  fallback: 800,
+});
+
 export const photo1 = picture("photo1", {
   width: 1824,
   height: 840,

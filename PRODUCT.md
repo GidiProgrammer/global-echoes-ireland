@@ -61,7 +61,7 @@ Contact facts:
 
 ## Evidence on Hand
 
-- Founder/team bios for Natalie Rodgers, Dr. John Nutekpor, Emmanuel Njume Sone
+- Founder/team bios for Natalie Rodgers, Dr. John Nutekpor, Emmanuel Njume Sone, Caoimhe Doherty, Faris Amin
 - Community initiative copy for CeltAfrik, GETROS, GR Brothers
 - Client-confirmed sessions (names only, November 2026): Irish Olympic team; University of Limerick. No logo files or session photographs for either are in the repo yet.
 - Testimonials live in `src/lib/testimonials.ts`. The homepage hides that section while the list is empty. Do not invent quotes.

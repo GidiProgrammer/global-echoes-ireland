@@ -3,9 +3,11 @@ import { PageShell, PageHero } from "@/components/site/PageShell";
 import { CTASection } from "@/components/site/CTA";
 import { pageHead } from "@/lib/site";
 import {
+  caoimheDoherty,
   cultureWellbeingDrumming,
   drJohn,
   emmanuelSone,
+  farisAmin,
   natalieRodgers,
 } from "@/lib/responsive-images";
 import { Picture } from "@/components/site/Picture";
@@ -45,6 +47,22 @@ function About() {
       imgClass:
         "aspect-square w-full rounded-xl object-cover object-[center_18%] sm:aspect-[5/4]",
       bio: "Emmanuel leads partnerships with care providers, cultural organisations and academic institutions across Ireland and beyond.",
+    },
+    {
+      name: "Faris Amin",
+      role: "Community outreach and Wellbeing facilitator",
+      img: farisAmin,
+      imgClass:
+        "aspect-square w-full rounded-xl object-cover object-[center_30%] sm:aspect-[5/4]",
+      bio: "Faris coordinates community outreach and supports inclusive engagement through Wellbeing and creative programmes.",
+    },
+    {
+      name: "Caoimhe Doherty",
+      role: "International Programmes and Events Coordinator",
+      img: caoimheDoherty,
+      imgClass:
+        "aspect-square w-full rounded-xl object-cover object-[center_20%] sm:aspect-[5/4]",
+      bio: "Caoimhe is an Ireland-based multi-instrumentalist and composer. She coordinates international programmes and event curation.",
     },
   ];
 
