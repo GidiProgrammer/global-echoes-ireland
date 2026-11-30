@@ -115,7 +115,8 @@ const youtubeFilms = [
   {
     id: "6y00kZoIrL0",
     title: "Professor Hilary Moss Book Launch Workshop",
-    caption: "The Role of Music in Health and Wellbeign Journeys",
+    caption:
+      "Professor Hilary Moss Book Launch Workshop — The Role of Music in Health and Wellbeing Journeys",
   },
   {
     id: "_aV8bbAopzA",
@@ -262,7 +263,7 @@ function Gallery() {
                   </div>
                   <div className="px-5 py-4 md:px-6">
                     <h3 className="font-display text-xl font-medium">{film.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-3 text-base leading-relaxed text-ink">
                       {film.caption}
                     </p>
                   </div>
